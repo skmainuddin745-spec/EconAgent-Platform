@@ -1,7 +1,7 @@
 # 🌐 EconAgent Platform (v2.1.0)
 ### Institutional Bloomberg-Grade Multi-Agent Economic Intelligence, Dynamic Valuation Simulator & Geospatial Maritime Tanker Tracking Engine
 
-[![Launch Restricted Preview Terminal](https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20Launch%20Restricted%20Preview%20Terminal-2%2F14%20Interactive%20Sandboxes-00C853?style=for-the-badge&logo=googlechrome&logoColor=white)](https://skmainuddin745-spec.github.io/EconAgent-Platform/)
+[![Launch Interactive Preview Terminal](https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20Launch%20Interactive%20Preview-2%2F14%20Live%20Sandboxes-00C853?style=for-the-badge&logo=googlechrome&logoColor=white)](https://skmainuddin745-spec.github.io/EconAgent-Platform/)
 
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved%20%7C%20Private%20Core-B71C1C.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12+-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
@@ -15,7 +15,7 @@
 > **Cryptographic Verification:** SHA-256 Verified · PBKDF2 Provenance · Zero-Hallucination Evidence Protocol  
 
 
-> 🔒 **Public Showcase & Private Core Architecture:** A lightweight, domain-locked **Restricted Preview Terminal** (enabling 2 public-benchmark interactive sandboxes — Macro DCF Sensitivity & Chokepoint → COGS Transmission — with zero proprietary data) is hosted at **[https://skmainuddin745-spec.github.io/EconAgent-Platform/](https://skmainuddin745-spec.github.io/EconAgent-Platform/)**. To protect original intellectual property against unauthorized cloning and automated AI scraping, the complete 14-workstation Bloomberg terminal, 4.75 MB Cesium BMAP 3D maritime radar, 507 Damodaran valuation datasets, global facilities GIS corpus, 18-agent source code, and cryptographic verification engine are maintained exclusively in `EconAgent-Platform-Private` with Root SHA-256 provenance sealed in [`NOTICE`](NOTICE). Verified PhD committees, academic researchers, and prospective employers may request private inspection via [`ACCESS_REQUEST.md`](ACCESS_REQUEST.md) or `sk.mainuddin745@gmail.com`.
+> 🔒 **Public Showcase & Private Core Architecture:** A lightweight, domain-locked **Interactive Preview Terminal** (enabling 2 public-benchmark interactive sandboxes — Macro DCF Sensitivity & Chokepoint → COGS Transmission — with zero proprietary data) is hosted at **[https://skmainuddin745-spec.github.io/EconAgent-Platform/](https://skmainuddin745-spec.github.io/EconAgent-Platform/)**. To protect original intellectual property against unauthorized cloning and automated AI scraping, the complete 14-workstation Bloomberg terminal, 4.75 MB Cesium BMAP 3D maritime radar, 507 Damodaran valuation datasets, global facilities GIS corpus, 18-agent source code, and cryptographic verification engine are maintained exclusively in `EconAgent-Platform-Private` with Root SHA-256 provenance sealed in [`NOTICE`](NOTICE). Verified PhD committees, academic researchers, and prospective employers may request private inspection via [`ACCESS_REQUEST.md`](ACCESS_REQUEST.md) or `sk.mainuddin745@gmail.com`.
 
 
 ---
