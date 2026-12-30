@@ -1,0 +1,47 @@
+AUTHORSHIP, COPYRIGHT & CRYPTOGRAPHIC PRIVATE-CORE PROVENANCE SEAL
+Public Showcase : https://github.com/skmainuddin745-spec/EconAgent-Platform
+Private Core    : EconAgent-Platform-Private (restricted access)
+Author          : SK Mainuddin (sk.mainuddin745@gmail.com)
+Copyright       : (c) 2026 SK Mainuddin. All Rights Reserved.
+Sealed UTC      : 2026-12-30T14:45:25Z
+Private Commit  : 9261306daaba0953beada3e11004bf01eadb02ce
+Core Snapshot   : 3564 tracked files | 195,545,028 bytes
+Root SHA-256    : b366f004d6e91da8129aaf456d4627833fcb0b6553d1c8a62910a060aaeb4803
+
+================================================================================
+SUBSYSTEM CATEGORY DIGESTS (SHA-256 — ZERO SOURCE EXPOSURE)
+================================================================================
+.js          |  1265 files | f559ce09c6a01f3a3c5808ad6f913f65d51fb669a5d01df6f50200a61d7c494e
+.mjs         |  1134 files | 6499e849110e86df38b656ecfc5907f5e7def3646790112dc8d3bd049775983b
+.py          |   371 files | e06e5a7b7d2fb969ba44f5599d7bff644ba82d9bd0e73b7ffe1026330a6cdac7
+.json        |   332 files | 2301480b4a5d7aa709754f40bef8005ae10ad10b63d1ef0ed8f7c79b97d55f79
+.md          |   175 files | 656e01a8ee6d7ba1c835aa49c3abb9b57197e856dbcc2f503e98ce0b48065bb7
+.vue         |    81 files | 1cdf2c11da53dc5a4c5141fb89fe24af76280b6a6599109b0ec5bd0e380da415
+.jpeg        |    42 files | 105f88e9b7e411fb5fc8da280eb540aefc3df0d471f53af35d99a90141d3bbfa
+.png         |    41 files | a5a971ae240e349abc363c86c3d469eb5a28e0745145fbf9031ca995715ba0e1
+.css         |    41 files | 25aadf046a715a74047018d9ba9b6736771afcedda4616a24886453b32071283
+.gif         |    17 files | a6553184e22663c40ff0e7f2333c53d352d76106959d387e1ecf4e02fc8d8bfe
+(no-ext)     |    11 files | 2c0a396bd8da64e6e27bb50437f4179026f60859314c4e6bbfc62344d2cd57ed
+.webp        |     8 files | 748a554b7d9adcac3372e2e4ab6dd12cc8b713705982b9e1249602017570588a
+.glb         |     8 files | 93b29b0022d38a58dc868e42e067434161df409becd7e4c1ecc7bef45f9bf7e8
+.pbf         |     7 files | e7030b8fde5ada753ee78b38a5199de54f9bc7fb6eec945fe4ea682cdacb4c86
+.svg         |     5 files | da87975d0fefc695a447044b6daedacb4056ec014cf24cb36d18f36cbd4f3c58
+.yml         |     4 files | 80e16feb8ab02dff94d2e9b51f753b88c5b2f07bb19c7bf943281323c7c0c41a
+.sh          |     4 files | 3c44479fce932872caf660a5ab003d60ed2e0c3585a5de109ee46f1509477714
+.html        |     3 files | 6eb4fc8cf24838b24b7ddf4f733a1fc7b12cc243f77c3b4d65ec190461f125c3
+.txt         |     2 files | e59052eea5c463342bc4c931eed3f449156a60eee580c703413afc7ae0b14e40
+.geojsonl    |     2 files | 37c7c5c390aea7c82b1030263d1c73a03aaa1870edf38a3add06a09e4f9caf9c
+.cff         |     1 files | 261250f02ebf8249fc5047886446c6f7008eab861643c2a16d00339dcd2e77de
+.example     |     1 files | 9d32c83a44638e1238c1657dba7de60735714e7502ff371c4ecaec5bf24d68ca
+.yaml        |     1 files | 102327ee5f0d025f1e810b246f94ded950c9be48180d790ea945e974e43a4fde
+.bat         |     1 files | 83d29db5083649a2dec603851055778bcfcf5ccd234c9b495f57a7bb6a3553ce
+.webmanifest |     1 files | 4b5f118d518ccfd630afc1c02b65afedd136a610f7b9943d2a08498c89ae3740
+.jpg         |     1 files | 1562acc27012cb11d1c6ca255d2bbf2a79bebb37a44e737e15ac237fea9a26e9
+.wav         |     1 files | d841427951572db6d23cdc3431f8f91417af72009a3e645ee8df08c398ffceaf
+.sql         |     1 files | 7be4c8107f5763337b32297b3401713ff6ed5113060508095159c061ffb95b80
+.csv         |     1 files | df388cc53649c86799f5d0302eba65a21fe42e754217c34ddbffbda59a02da3d
+.sha256      |     1 files | 5e65d8123ae02134b160fded2e9dda92f3d0c1014384be5506dca831561ea636
+.toml        |     1 files | 78374563ba631ee3766dea9efb8b2baa86d10a1301a63712fe6619ef4e7ec1c2
+
+Verification: SK Mainuddin retains the matching private repository snapshot and can
+cryptographically prove authorship and prior-art timestamp against the Root SHA-256 above.
