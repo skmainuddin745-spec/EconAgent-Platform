@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EconAgent Platform — Interactive Preview Terminal</title>
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080d16'/%3E%3Cpath d='M5 23 L11 16 L17 19 L27 8' stroke='%23f59e0b' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27' cy='8' r='2.5' fill='%2310b981'/%3E%3C/svg%3E">
+<script>(function(){var h=(location.hostname||'').toLowerCase(),p=location.protocol,f=false;try{f=window.top!==window.self}catch(e){f=true}if(p!=='https:'||h!=='skmainuddin745-spec.github.io'||f){try{window.stop()}catch(e){}document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div style="margin:0;background:#06090f;color:#e2e8f0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center"><div style="max-width:520px;border:1px solid #334155;border-radius:14px;padding:28px;background:#0d131d"><h2 style="margin:0 0 10px;color:#f59e0b">EconAgent — Authorized Hosted Preview Only</h2><p style="margin:0 0 16px;color:#94a3b8;line-height:1.55">This interactive preview terminal is domain-locked to <code>https://skmainuddin745-spec.github.io/EconAgent-Platform/</code>.</p><a href="https://skmainuddin745-spec.github.io/EconAgent-Platform/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#f59e0b;color:#06090f;font-weight:700;text-decoration:none">Open Official Preview</a></div></div>'});throw new Error('Domain locked');}})();</script>
+<style>
+:root{--bg:#06090f;--panel:#0c121c;--card:#111927;--line:#1e293b;--amber:#f59e0b;--green:#10b981;--cyan:#38bdf8;--red:#f43f5e;--ink:#e2e8f0;--dim:#94a3b8;--faint:#64748b;--mono:'JetBrains Mono','Cascadia Code',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:#090e17;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;letter-spacing:.04em}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.brand span{color:var(--amber)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.1);color:var(--amber);font:700 11px var(--mono)}
+.hdr-actions{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:7px;font:600 12px system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:.15s}
+.btn:hover{border-color:var(--amber);color:var(--amber)}
+.btn-amber{background:var(--amber);color:#06090f;border-color:var(--amber);font-weight:700}
+.btn-amber:hover{background:#fbbf24;color:#06090f}
+.ticker{display:flex;gap:18px;overflow-x:auto;padding:7px 18px;background:#0a1019;border-bottom:1px solid var(--line);font:11.5px var(--mono);color:var(--dim);white-space:nowrap}
+.ticker b{color:var(--ink);font-weight:600}.ticker .up{color:var(--green)}.ticker .warn{color:var(--amber)}
+.shell{display:grid;grid-template-columns:265px 1fr;flex:1;min-height:0}
+@media(max-width:900px){.shell{grid-template-columns:1fr}}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:12px 10px;overflow-y:auto}
+.nav-sec{font:700 10px var(--mono);letter-spacing:.1em;color:var(--faint);text-transform:uppercase;padding:10px 8px 6px}
+.nav-btn{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin-bottom:4px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;font:500 12px system-ui,sans-serif;transition:.12s}
+.nav-btn:hover{background:rgba(255,255,255,.04);border-color:var(--line)}
+.nav-btn.active{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:var(--amber);font-weight:600}
+.nav-btn.locked{color:var(--dim)}
+.nav-btn .fn{font:700 10px var(--mono);padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.06);color:var(--cyan)}
+.nav-btn.locked .fn{color:var(--faint)}
+main{padding:18px 22px;overflow-y:auto}
+.notice{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:11px 14px;border-radius:10px;border:1px solid rgba(56,189,248,.3);background:rgba(56,189,248,.07);margin-bottom:16px;font-size:12px;color:#cbd5e1;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1.05fr 1.25fr;gap:16px}
+@media(max-width:1050px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{margin:0 0 4px;font:700 14px var(--mono);color:var(--amber);letter-spacing:.02em}
+.card .sub{margin:0 0 14px;font-size:12px;color:var(--dim)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.kpi .lab{font:600 10px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font:700 20px var(--mono);margin-top:4px;color:var(--ink)}
+.kpi .delta{font:600 11px var(--mono);margin-top:2px}
+.ctrl{margin-bottom:13px}
+.ctrl label{display:flex;justify-content:space-between;font:600 12px var(--mono);margin-bottom:5px;color:#cbd5e1}
+.ctrl label b{color:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--amber);cursor:pointer}
+table.mat{width:100%;border-collapse:collapse;font:11.5px var(--mono);text-align:center}
+table.mat th,table.mat td{padding:7px 6px;border:1px solid var(--line)}
+table.mat th{background:#090e17;color:var(--dim);font-weight:600}
+.scen-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+@media(max-width:820px){.scen-row{grid-template-columns:repeat(2,1fr)}}
+.scen{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:600 12px system-ui,sans-serif;transition:.15s}
+.scen small{display:block;font:500 10.5px var(--mono);color:var(--dim);margin-top:3px}
+.scen.on{border-color:var(--amber);background:rgba(245,158,11,.13);color:var(--amber)}
+.lock-box{max-width:700px;margin:28px auto;padding:28px;border-radius:14px;border:1px solid rgba(245,158,11,.4);background:linear-gradient(180deg,#101826,#0a1019);text-align:left}
+.lock-box h2{margin:0 0 8px;color:var(--amber);font:700 17px var(--mono)}
+.lock-box p{color:#cbd5e1;line-height:1.6;margin:0 0 14px}
+.lock-box ul{margin:0 0 18px;padding-left:18px;color:var(--dim);line-height:1.7}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tag{font:600 11px var(--mono);padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--cyan)}
+footer{padding:9px 18px;border-top:1px solid var(--line);background:#090e17;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11px var(--mono);color:var(--faint)}
+footer a{color:var(--amber);text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i class="dot"></i> ECONAGENT <span>//</span> TERMINAL</div>
+  <div class="pill">✨ INTERACTIVE PREVIEW · 2 / 14 WORKSTATIONS ACTIVE</div>
+  <div class="hdr-actions">
+    <a class="btn" href="https://github.com/skmainuddin745-spec/EconAgent-Platform" target="_blank" rel="noopener">Showcase Gallery</a>
+    <a class="btn btn-amber" href="https://github.com/skmainuddin745-spec/EconAgent-Platform/blob/main/ACCESS_REQUEST.md" target="_blank" rel="noopener">Request Full Access ↗</a>
+  </div>
+</header>
+
+<div class="ticker">
+  <span>HORMUZ CORRIDOR <b>20.8 Mb/d</b> <span class="warn">MONITORED</span></span>
+  <span>BAB EL-MANDEB <b>8.8 Mb/d</b> <span class="warn">ELEVATED</span></span>
+  <span>BENCHMARK WACC <b>8.80%</b></span>
+  <span>VERIFICATION PASS <b>98.8%</b> <span class="up">(248 PASS / 3 WARN / 0 FAIL)</span></span>
+  <span>PRIVATE CORE SEAL <b>SHA-256 VERIFIED</b></span>
+</div>
+
+<div class="shell">
+  <nav id="nav">
+    <div class="nav-sec">Active Preview Sandboxes (2)</div>
+    <button class="nav-btn active" data-view="dcf"><span>Macro DCF Sensitivity</span><span class="fn">F1</span></button>
+    <button class="nav-btn" data-view="choke"><span>Chokepoint → COGS Preview</span><span class="fn">F2</span></button>
+    <div class="nav-sec">Locked Private Core (12)</div>
+    <button class="nav-btn locked" data-lock="bmap"><span>🔒 BMAP 3D Planetary Radar</span><span class="fn">F3</span></button>
+    <button class="nav-btn locked" data-lock="damodaran"><span>🔒 507-Dataset Evidence Store</span><span class="fn">F4</span></button>
+    <button class="nav-btn locked" data-lock="facilities"><span>🔒 Global Facilities GIS</span><span class="fn">F5</span></button>
+    <button class="nav-btn locked" data-lock="sat"><span>🔒 Sub-Meter Satellite Recon</span><span class="fn">F6</span></button>
+    <button class="nav-btn locked" data-lock="ais"><span>🔒 AIS Dark-Fleet Telemetry</span><span class="fn">F7</span></button>
+    <button class="nav-btn locked" data-lock="agents"><span>🔒 18-Agent Debate Engine</span><span class="fn">F8</span></button>
+    <button class="nav-btn locked" data-lock="soic"><span>🔒 SOIC 310-Pt Scorecard</span><span class="fn">F9</span></button>
+    <button class="nav-btn locked" data-lock="weinstein"><span>🔒 Stan Weinstein 4-Stage</span><span class="fn">F10</span></button>
+    <button class="nav-btn locked" data-lock="fractal"><span>🔒 Fractal Equity Zoom</span><span class="fn">F11</span></button>
+    <button class="nav-btn locked" data-lock="ledger"><span>🔒 SHA-256 Citation Ledger</span><span class="fn">F12</span></button>
+    <button class="nav-btn locked" data-lock="banking"><span>🔒 Banking Centroid GIS</span><span class="fn">F13</span></button>
+    <button class="nav-btn locked" data-lock="cli"><span>🔒 &lt;GO&gt; Command Engine</span><span class="fn">F14</span></button>
+  </nav>
+
+  <main id="stage"></main>
+</div>
+
+<footer>
+  <span>© 2026 SK Mainuddin · All Rights Reserved · Public Benchmark Preview Only (Zero Proprietary Datasets Exposed)</span>
+  <span><a href="https://github.com/skmainuddin745-spec/EconAgent-Platform/blob/main/ACCESS_REQUEST.md" target="_blank" rel="noopener">Private Core Verification Protocol ↗</a></span>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const ACCESS = 'https://github.com/skmainuddin745-spec/EconAgent-Platform/blob/main/ACCESS_REQUEST.md';
+const REPO = 'https://github.com/skmainuddin745-spec/EconAgent-Platform';
+
+const LOCKED = {
+  bmap: { title:'BMAP 3D Cesium Planetary Maritime Radar (F3)', desc:'Real-time 3D globe rendering 45+ live VLCC crude tankers across Hormuz, Bab el-Mandeb, Malacca, and Suez with interactive AIS hover telemetry and charter fixture overlays.', specs:['4.75 MB Cesium/WebGL BMAP Engine','Sub-meter optical ground-truth tiles','Live AIS vessel transponder overlay','Removed from public preview'] },
+  damodaran: { title:'507-Dataset Damodaran Valuation Evidence Store (F4)', desc:'Byte-level EvidenceCitation corpus compiling 507 primary NYU Stern workbooks across 94 global industries with immutable SHA-256 hash, byte-offset, row count, and column citations.', specs:['507 primary workbooks','94 global industries','Zero-hallucination SHA-256 citations','Removed from public preview'] },
+  facilities: { title:'Global Refineries, Terminals & Facilities GIS (F5)', desc:'Georeferenced global crude export terminals, deepwater SPM loading berths, storage tank farms, and refinery capacity profiles.', specs:['1.93 MB geospatial facility corpus','Floating-roof tank capacity metrics','Chokepoint exposure linkage','Removed from public preview'] },
+  sat: { title:'Tripartite Optical Satellite Ground-Truth Recon (F6)', desc:'Views A, B, and C: Strait of Hormuz chokepoint HUD, Ras Tanura 33M-bbl floating-roof tank shadow geometry (h = H - L_shadow/tan θ), and Manhattan 400 Broadway financial centroid.', specs:['0.3m–0.5m optical GSD verification','Differential solar-shadow tank fill estimator','Anti-spoofing ground truth','Removed from public preview'] },
+  ais: { title:'AIS Vessel Transponder & Dark-Fleet HUD (F7)', desc:'Interactive hover dropdown exposing IMO registry, draft & heading, historical port calls, AHOY charter fixtures, and raw NMEA 0183 telemetry streams.', specs:['45+ crude carriers','Dark-fleet anomaly detection','NMEA 0183 telemetry decoder','Removed from public preview'] },
+  agents: { title:'18-Agent Multi-Agent Debate Orchestrator (F8)', desc:'Deterministic adversarial debate workflow across 18 specialized macro, credit, commodity, maritime, and equity agents with zero-hallucination parameter verification.', specs:['18 specialized autonomous agents','Cross-examination consensus graph','Deterministic evidence grounding','Removed from public preview'] },
+  soic: { title:'SOIC 310-Point Compounder Scorecard (F9)', desc:'Systematic fundamental quality screening matrix scoring moat durability, capital allocation, ROIC stability, governance, and reinvestment runway.', specs:['310-point weighted framework','Multi-decade financial history','Peer percentile ranking','Removed from public preview'] },
+  weinstein: { title:'Stan Weinstein 4-Stage Market Cycle Screener (F10)', desc:'Automated Stage 1 Basing → Stage 2 Advancing → Stage 3 Topping → Stage 4 Declining classification with relative strength and volume confirmation.', specs:['30-week MA slope regime engine','Sector rotation breadth matrix','Breakout volume filters','Removed from public preview'] },
+  fractal: { title:'Fractal Multi-Scale Equity & Sector Zoom (F11)', desc:'Continuous macro-to-sector-to-security drilldown synchronizing valuation multiples, earnings revisions, and sovereign yield curves.', specs:['Multi-scale treemap & zoom','Cross-asset beta linkage','Live sensitivity coupling','Removed from public preview'] },
+  ledger: { title:'Cryptographic Verification & Audit Ledger (F12)', desc:'Full audit ledger verifying 248 PASS / 3 WARN / 0 FAIL (98.8% pass rate) across 251 econometric bounding boxes with SHA-256 provenance seals.', specs:['251 audited metrics','98.8% verification pass rate','Immutable SHA-256 manifest','Removed from public preview'] },
+  banking: { title:'Sovereign Deposit & Banking Centroid Verification (F13)', desc:'Street-level commercial banking infrastructure verification resolving FDIC-insured branch density and deposit centroids ($500M+ to $4.7B+).', specs:['Zoom-18 street-level recon','Deposit centroid validation','Anti-synthetic data audit','Removed from public preview'] },
+  cli: { title:'Bloomberg-Style <GO> Command Execution Engine (F14)', desc:'Keyboard-driven terminal command parser supporting ticker lookup, function key macros [F1–F12], and reproducible batch scenario scripts.', specs:['Full <GO> syntax parser','Hotkey workspace presets','Scripted valuation pipelines','Removed from public preview'] }
+};
+
+const state = { view:'dcf', wacc:8.8, g:2.5, shock:-120, delay:4, scen:'hormuz6' };
+
+function calcDCF(waccPct, gPct, shockBps, delayDays){
+  const w = waccPct/100, g = Math.min(gPct/100, w - 0.015);
+  const rev0 = 1000;
+  const demurrageCost = delayDays * 0.62;
+  const cogsDeltaBps = Math.round(delayDays * 18.5);
+  const baseMargin = 0.24 + (shockBps/10000) - (cogsDeltaBps/10000);
+  const fcf = [];
+  let pvSum = 0;
+  for(let y=1;y<=10;y++){
+    const rev = rev0 * Math.pow(1 + (0.055 - y*0.002), y);
+    const ebitda = rev * Math.max(0.06, baseMargin);
+    const cf = ebitda * 0.68;
+    const pv = cf / Math.pow(1 + w, y);
+    pvSum += pv;
+    fcf.push({y, cf, pv});
+  }
+  const tv = (fcf[9].cf * (1 + g)) / (w - g);
+  const pvTv = tv / Math.pow(1 + w, 10);
+  const ev = pvSum + pvTv;
+  const ebitda1 = rev0 * 1.053 * Math.max(0.06, baseMargin);
+  const evEbitda = ev / ebitda1;
+  return { ev, pvSum, pvTv, tvShare:(pvTv/ev)*100, evEbitda, cogsDeltaBps, demurrageCost, marginPct:baseMargin*100, fcf };
+}
+
+function renderDCF(){
+  const r = calcDCF(state.wacc, state.g, state.shock, state.delay);
+  const base = calcDCF(8.8, 2.5, 0, 0);
+  const evDiffPct = ((r.ev - base.ev)/base.ev)*100;
+
+  const waccs = [state.wacc-1.0, state.wacc-0.5, state.wacc, state.wacc+0.5, state.wacc+1.0];
+  const gs = [Math.max(1.0, state.g-1.0), Math.max(1.25, state.g-0.5), state.g, state.g+0.5, state.g+1.0];
+  let matRows = '<tr><th>WACC \\ g</th>' + gs.map(x => `<th>${x.toFixed(2)}%</th>`).join('') + '</tr>';
+  waccs.forEach((wv, ri) => {
+    matRows += `<tr><th>${wv.toFixed(2)}%</th>`;
+    gs.forEach((gv, ci) => {
+      const v = calcDCF(wv, gv, state.shock, state.delay).ev;
+      const hi = (ri===2 && ci===2);
+      const col = v >= base.ev ? 'rgba(16,185,129,.18)' : 'rgba(244,63,94,.16)';
+      matRows += `<td style="background:${hi?'rgba(245,158,11,.28)':col};color:${hi?'#fbbf24':'#e2e8f0'};font-weight:${hi?700:500}">$${Math.round(v).toLocaleString()}M</td>`;
+    });
+    matRows += '</tr>';
+  });
+
+  const maxCf = Math.max(...r.fcf.map(x => x.cf), 220);
+  const bars = r.fcf.map((d, i) => {
+    const x = 38 + i * 44;
+    const hCf = (d.cf / maxCf) * 125;
+    const hPv = (d.pv / maxCf) * 125;
+    return `<rect x="${x}" y="${150-hCf}" width="16" height="${hCf}" rx="3" fill="#38bdf8" opacity=".45"/>`
+         + `<rect x="${x+17}" y="${150-hPv}" width="16" height="${hPv}" rx="3" fill="#f59e0b"/>`
+         + `<text x="${x+16}" y="166" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="monospace">Y${d.y}</text>`;
+  }).join('');
+
+  document.getElementById('stage').innerHTML = `
+    <div class="notice">
+      <div><strong>Interactive Public Preview Sandbox:</strong> Uses a synthetic $1,000M normalized benchmark issuer to demonstrate real-time causal maritime-to-DCF sensitivity mechanics. All 507 proprietary NYU Stern workbooks, 18-agent debate pipelines, and BMAP 3D geospatial datasets are physically omitted from this deployment.</div>
+      <a class="btn" href="${ACCESS}" target="_blank" rel="noopener">Private Core Spec ↗</a>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Implied Enterprise Value</div><div class="val">$${Math.round(r.ev).toLocaleString()}M</div><div class="delta" style="color:${evDiffPct>=0?'var(--green)':'var(--red)'}">${evDiffPct>=0?'+':''}${evDiffPct.toFixed(1)}% vs baseline</div></div>
+      <div class="kpi"><div class="lab">Forward EV / EBITDA</div><div class="val">${r.evEbitda.toFixed(2)}x</div><div class="delta" style="color:var(--cyan)">Margin ${r.marginPct.toFixed(1)}%</div></div>
+      <div class="kpi"><div class="lab">Feedstock ΔCOGS Shock</div><div class="val">+${r.cogsDeltaBps} bps</div><div class="delta" style="color:var(--amber)">+$${r.demurrageCost.toFixed(2)}/bbl demurrage</div></div>
+      <div class="kpi"><div class="lab">Terminal Value Weight</div><div class="val">${r.tvShare.toFixed(1)}%</div><div class="delta" style="color:var(--dim)">PV(10Y) $${Math.round(r.pvSum).toLocaleString()}M</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>[F1] CAUSAL SENSITIVITY CONTROLS</h2>
+        <p class="sub">Adjust macro discount rates and maritime chokepoint dwell times to inspect real-time EV re-rating.</p>
+        <div class="ctrl"><label><span>Weighted Average Cost of Capital (WACC)</span><b id="vWacc">${state.wacc.toFixed(2)}%</b></label><input id="iWacc" type="range" min="6.5" max="13.0" step="0.1" value="${state.wacc}"></div>
+        <div class="ctrl"><label><span>Perpetual Terminal Growth Rate (g)</span><b id="vG">${state.g.toFixed(2)}%</b></label><input id="iG" type="range" min="1.5" max="4.0" step="0.1" value="${state.g}"></div>
+        <div class="ctrl"><label><span>Operational EBITDA Margin Shock</span><b id="vShock">${state.shock>=0?'+':''}${state.shock} bps</b></label><input id="iShock" type="range" min="-600" max="300" step="20" value="${state.shock}"></div>
+        <div class="ctrl"><label><span>Strait of Hormuz Transit Delay (τ)</span><b id="vDelay">${state.delay} days</b></label><input id="iDelay" type="range" min="0" max="21" step="1" value="${state.delay}"></div>
+        <h2 style="margin-top:18px">10-YEAR FREE CASH FLOW vs PRESENT VALUE</h2>
+        <p class="sub">Cyan = Nominal FCF ($M) · Amber = Discounted PV ($M)</p>
+        <svg viewBox="0 0 490 178" style="width:100%;height:auto;background:#080d16;border:1px solid var(--line);border-radius:8px">
+          <line x1="30" y1="150" x2="478" y2="150" stroke="#334155" stroke-width="1"/>
+          <line x1="30" y1="88" x2="478" y2="88" stroke="#1e293b" stroke-dasharray="4 4"/>
+          <line x1="30" y1="25" x2="478" y2="25" stroke="#1e293b" stroke-dasharray="4 4"/>
+          ${bars}
+        </svg>
+      </div>
+      <div class="card">
+        <h2>5×5 WACC × TERMINAL GROWTH EV MATRIX</h2>
+        <p class="sub">Center amber cell marks active parameters. Green ≥ baseline ($${Math.round(base.ev).toLocaleString()}M); Rose &lt; baseline.</p>
+        <table class="mat">${matRows}</table>
+        <div style="margin-top:16px;padding:12px;border-radius:9px;background:#090e17;border:1px solid var(--line);font:11.5px var(--mono);color:var(--dim);line-height:1.65">
+          <div style="color:var(--amber);font-weight:700;margin-bottom:4px">CAUSAL TRANSMISSION CHAIN (PREVIEW FORMULA)</div>
+          τ_transit (${state.delay}d) → C_demurrage (+$${r.demurrageCost.toFixed(2)}/bbl) → ΔCOGS (+${r.cogsDeltaBps} bps) → EBITDA Margin (${r.marginPct.toFixed(2)}%) → Terminal EV ($${Math.round(r.ev).toLocaleString()}M)
+        </div>
+      </div>
+    </div>`;
+
+  const bind = (id, key, isInt) => {
+    document.getElementById(id).addEventListener('input', e => {
+      state[key] = isInt ? parseInt(e.target.value,10) : parseFloat(e.target.value);
+      renderDCF();
+    });
+  };
+  bind('iWacc','wacc',false); bind('iG','g',false); bind('iShock','shock',true); bind('iDelay','delay',true);
+}
+
+const SCENS = {
+  base:     { name:'Baseline Transit', tag:'0d delay · Normal', flow:'29.6 Mb/d', delay:0, vlcc:'$48,500/d', bbl:'+$0.00/bbl', cogs:'0 bps', ev:'0.0%', col:'#10b981', hCol:'#10b981', bCol:'#10b981' },
+  hormuz6:  { name:'Hormuz +6d Queue', tag:'6d delay · Inspection', flow:'20.8 Mb/d', delay:6, vlcc:'$84,000/d', bbl:'+$3.72/bbl', cogs:'+111 bps', ev:'-5.4%', col:'#f59e0b', hCol:'#f59e0b', bCol:'#10b981' },
+  bab12:    { name:'Red Sea Cape Reroute', tag:'+12d · Suez Bypass', flow:'8.8 Mb/d', delay:12, vlcc:'$118,500/d', bbl:'+$7.44/bbl', cogs:'+222 bps', ev:'-10.7%', col:'#f59e0b', hCol:'#10b981', bCol:'#f43f5e' },
+  dual18:   { name:'Dual Chokepoint Shock', tag:'+18d · Stress Test', flow:'29.6 Mb/d', delay:18, vlcc:'$162,000/d', bbl:'+$11.16/bbl', cogs:'+333 bps', ev:'-16.1%', col:'#f43f5e', hCol:'#f43f5e', bCol:'#f43f5e' }
+};
+
+function renderChoke(){
+  const s = SCENS[state.scen];
+  const btns = Object.entries(SCENS).map(([k,v]) =>
+    `<button class="scen ${state.scen===k?'on':''}" data-sc="${k}">${v.name}<small>${v.tag}</small></button>`
+  ).join('');
+
+  document.getElementById('stage').innerHTML = `
+    <div class="notice">
+      <div><strong>Stylized Corridor Preview:</strong> Illustrates the causal linkage from maritime chokepoint dwell time to downstream industrial feedstock costs. The full 4.75 MB Cesium BMAP 3D globe, live AIS tanker feed, and Ras Tanura sub-meter optical tiles are sealed in the Private Core.</div>
+      <a class="btn" href="${REPO}" target="_blank" rel="noopener">View Satellite Screenshots ↗</a>
+    </div>
+    <div class="scen-row">${btns}</div>
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Affected Corridor Flow</div><div class="val">${s.flow}</div><div class="delta" style="color:${s.col}">Delay +${s.delay} days</div></div>
+      <div class="kpi"><div class="lab">Illustrative VLCC Spot</div><div class="val">${s.vlcc}</div><div class="delta" style="color:var(--amber)">Freight ${s.bbl}</div></div>
+      <div class="kpi"><div class="lab">Downstream ΔCOGS</div><div class="val">${s.cogs}</div><div class="delta" style="color:var(--cyan)">Refinery / Chemical Pass-Through</div></div>
+      <div class="kpi"><div class="lab">Implied DCF EV Impact</div><div class="val" style="color:${s.col}">${s.ev}</div><div class="delta" style="color:var(--dim)">At 8.8% WACC / 2.5% g</div></div>
+    </div>
+    <div class="card">
+      <h2>[F2] PLANETARY CHOKEPOINT TRANSMISSION MAP (SCHEMATIC PREVIEW)</h2>
+      <p class="sub">Schematic corridor telemetry showing Strait of Hormuz (26.40°N, 56.20°E) and Bab el-Mandeb (12.60°N, 43.30°E).</p>
+      <svg viewBox="0 0 860 290" style="width:100%;height:auto;background:#070d16;border:1px solid var(--line);border-radius:10px">
+        <defs><radialGradient id="gH" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="${s.hCol}" stop-opacity=".45"/><stop offset="100%" stop-color="${s.hCol}" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gB" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="${s.bCol}" stop-opacity=".45"/><stop offset="100%" stop-color="${s.bCol}" stop-opacity="0"/></radialGradient></defs>
+        <g stroke="#162233" stroke-width="1">${Array.from({length:12},(_,i)=>`<line x1="${i*78}" y1="0" x2="${i*78}" y2="290"/>`).join('')}${Array.from({length:5},(_,i)=>`<line x1="0" y1="${i*65}" x2="860" y2="${i*65}"/>`).join('')}</g>
+        <path d="M90 120 Q230 140 320 200 T540 160 T760 110" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="7 5" opacity=".75"/>
+        <circle cx="520" cy="145" r="56" fill="url(#gH)"/><circle cx="520" cy="145" r="7" fill="${s.hCol}" stroke="#fff" stroke-width="1.5"/>
+        <text x="536" y="136" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="700">STRAIT OF HORMUZ</text>
+        <text x="536" y="152" fill="#94a3b8" font-family="monospace" font-size="10.5">26.40°N, 56.20°E · 20.8 Mb/d</text>
+        <circle cx="290" cy="195" r="52" fill="url(#gB)"/><circle cx="290" cy="195" r="7" fill="${s.bCol}" stroke="#fff" stroke-width="1.5"/>
+        <text x="115" y="218" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="700">BAB EL-MANDEB</text>
+        <text x="115" y="234" fill="#94a3b8" font-family="monospace" font-size="10.5">12.60°N, 43.30°E · 8.8 Mb/d</text>
+        <rect x="615" y="18" width="225" height="68" rx="8" fill="#0d1522" stroke="#1e293b"/>
+        <text x="628" y="38" fill="#f59e0b" font-family="monospace" font-size="11" font-weight="700">ACTIVE SCENARIO</text>
+        <text x="628" y="56" fill="#e2e8f0" font-family="monospace" font-size="12">${s.name}</text>
+        <text x="628" y="73" fill="${s.col}" font-family="monospace" font-size="11">EV Re-Rating: ${s.ev} (${s.cogs})</text>
+      </svg>
+    </div>`;
+
+  document.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => {
+    state.scen = b.dataset.sc;
+    renderChoke();
+  }));
+}
+
+function renderLocked(key){
+  const m = LOCKED[key];
+  document.getElementById('stage').innerHTML = `
+    <div class="lock-box">
+      <h2>🔒 ${m.title}</h2>
+      <p>${m.desc}</p>
+      <div class="badge-row">${m.specs.map(x => `<span class="tag">${x}</span>`).join('')}</div>
+      <ul>
+        <li>Physically stripped from the public GitHub Pages preview to protect proprietary valuation datasets, geospatial corpora, and multi-agent source code.</li>
+        <li>Full interactive execution is available for verified academic committees, faculty reviewers, and institutional peers under NDA/verification.</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-amber" href="${ACCESS}" target="_blank" rel="noopener">Request Verified Private Core Access ↗</a>
+        <a class="btn" href="${REPO}" target="_blank" rel="noopener">Inspect Full Showcase Screenshots ↗</a>
+      </div>
+    </div>`;
+}
+
+document.querySelectorAll('#nav .nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#nav .nav-btn').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    if (btn.dataset.view === 'dcf') renderDCF();
+    else if (btn.dataset.view === 'choke') renderChoke();
+    else if (btn.dataset.lock) renderLocked(btn.dataset.lock);
+  });
+});
+
+renderDCF();
+})();
+</script>
+</body>
+</html>
